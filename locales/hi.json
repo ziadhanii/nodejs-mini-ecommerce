@@ -94,5 +94,6 @@
   "ratingCannotBeLessThanOne": "रेटिंग 1 स्टार से कम नहीं हो सकती",
   "ratingCannotBeMoreThanFive": "रेटिंग 5 स्टार से अधिक नहीं हो सकती",
   "ratingCountCannotBeNegative": "रेटिंग गिनती नकारात्मक नहीं हो सकती",
-  "viewsCannotBeNegative": "दृश्य नकारात्मक नहीं हो सकते"
+  "viewsCannotBeNegative": "दृश्य नकारात्मक नहीं हो सकते",
+  "userNameAlreadyExists": "उपयोगकर्ता नाम पहले से मौजूद है"
 }

@@ -94,5 +94,6 @@
   "ratingCannotBeLessThanOne": "التقييم لا يمكن أن يكون أقل من نجمة واحدة",
   "ratingCannotBeMoreThanFive": "التقييم لا يمكن أن يكون أكثر من 5 نجوم",
   "ratingCountCannotBeNegative": "عدد التقييمات لا يمكن أن يكون سالباً",
-  "viewsCannotBeNegative": "المشاهدات لا يمكن أن تكون سالبة"
+  "viewsCannotBeNegative": "المشاهدات لا يمكن أن تكون سالبة",
+  "userNameAlreadyExists": "اسم المستخدم موجود بالفعل"
 }

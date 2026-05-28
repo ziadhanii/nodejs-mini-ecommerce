@@ -98,5 +98,6 @@
   "invalidProductId": "Invalid product ID.",
   "quantityMustBeWholeNumber": "Quantity must be a whole number.",
   "productsNotFound": "Products are not found",
-  "insufficientStock": "Insufficient stock available."
+  "insufficientStock": "Insufficient stock available.",
+  "userNameAlreadyExists": "Username already exists"
 }

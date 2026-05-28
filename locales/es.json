@@ -94,5 +94,6 @@
   "ratingCannotBeLessThanOne": "La calificación no puede ser menor a 1 estrella",
   "ratingCannotBeMoreThanFive": "La calificación no puede ser mayor a 5 estrellas",
   "ratingCountCannotBeNegative": "El conteo de calificaciones no puede ser negativo",
-  "viewsCannotBeNegative": "Las vistas no pueden ser negativas"
+  "viewsCannotBeNegative": "Las vistas no pueden ser negativas",
+  "userNameAlreadyExists": "El nombre de usuario ya existe"
 }

@@ -9,6 +9,7 @@ import path from 'path';
 import morgan from 'morgan';
 
 import categoryRoute from './routes/category.route.js';
+import authRoute from "./routes/auth.route.js";
 
 dotenv.config();
 
@@ -48,6 +49,8 @@ const port = process.env.PORT || 3000;
 const api = process.env.API;
 
 app.use(`${api}/categories`, categoryRoute);
+app.use(`${api}/auth`, authRoute);
+
 
 app.get(`${api}/health`, (req, res) => {
   res.status(200).json({
