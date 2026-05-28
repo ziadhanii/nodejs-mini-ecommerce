@@ -1,44 +1,66 @@
-import express from 'express';
 import dotenv from 'dotenv';
+import express from 'express';
 import mongoose from 'mongoose';
 import i18next from 'i18next';
-import backend from 'i18next-fs-backend';
+import Backend from 'i18next-fs-backend';
 import middleware from 'i18next-http-middleware';
+import cors from 'cors';
+import path from 'path';
+import morgan from 'morgan';
+
+import categoryRoute from './routes/category.route.js';
+
+dotenv.config();
 
 i18next
-  .use(backend)
+  .use(Backend)
   .use(middleware.LanguageDetector)
   .init({
     fallbackLng: 'en',
+    preload: ['en', 'ar'],
     backend: {
-      loadPath: 'locales/{{lng}}.json',
+      loadPath: path.join('locales', '{{lng}}.json'),
     },
   });
-
-dotenv.config();
 
 const app = express();
 
 app.use(express.json());
 
-const port = process.env.PORT || 3000;
-const api = process.env.API;
+app.use(morgan('dev'));
 
 app.use(middleware.handle(i18next));
 
+app.use(
+  cors({
+    origin: ['http://localhost:4200'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    credentials: true,
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'Accept-Language',
+    ],
+  })
+);
+
+const port = process.env.PORT || 3000;
+const api = process.env.API;
+
+app.use(`${api}/categories`, categoryRoute);
+
 app.get(`${api}/health`, (req, res) => {
-  res.send(req.t('validationFailed'));
+  res.status(200).json({
+    success: true,
+    message: req.t('validationFailed'),
+  });
 });
 
 mongoose
   .connect(process.env.CONNECT_STRING)
-  .then(() => {
-    console.log('Connected to Mongo DB');
-  })
-  .catch((error) => {
-    console.error('Error connecting to MongoDB:', error);
-  });
+  .then(() => console.log("Connected to Mongo DB Successfully"))
+  .catch((err) => console.log(err))
 
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+  console.log(`Server running at http://localhost:${port}`)
+})
