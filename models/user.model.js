@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
+import {addCommonVirtuals} from "../helpers/mongoose-plugin.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -78,17 +79,8 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-userSchema.virtual('id').get(function () {
-  return this._id.toHexString();
-});
+userSchema.plugin(addCommonVirtuals);
 
-userSchema.set('toJSON', {
-  virtuals: true,
-  transform: function (doc, ret) {
-    delete ret._id;
-    delete ret.password;
-  },
-});
 
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
@@ -101,7 +93,7 @@ userSchema.pre('save', async function () {
     this.password,
     salt
   );
-});
+})
 
 userSchema.methods.comparePassword = async function (
   candidatePassword
@@ -109,11 +101,6 @@ userSchema.methods.comparePassword = async function (
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-// userSchema.methods.toJSON = function () {
-//   const user = this.toObject({ virtuals: true })
-//   delete user.password;
-//   return user
-// }
 
 const User = mongoose.model('User', userSchema);
 export default User;

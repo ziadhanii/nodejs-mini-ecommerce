@@ -1,6 +1,7 @@
 import express from "express";
 import User from "../models/user.model.js";
-import {handleValidationErrors, registerValidation} from "../validators/auth.validator.js";
+import {handleValidationErrors, loginValidation, registerValidation} from "../validators/auth.validator.js";
+import {generateToken} from "../helpers/jwt.js";
 
 const router = express.Router();
 
@@ -37,29 +38,64 @@ router.post(
 
       await user.save();
 
+      const token = generateToken(user)
+
       return res.status(201).json({
         success: true,
         message: req.t(
           'userRegisteredSuccessfully'
         ),
-        data: user,
+        data: user.toJSON(),
+        token: token,
       });
     } catch (err) {
-      console.log(
-        'registration error',
-        err
-      );
-
-      return res.status(500).json({
-        success: false,
-        message: err.message,
-      });
+      handleRouteError(error, res);
     }
   }
 );
 
 
+router.post(
+  "/login",
+  loginValidation,
+  handleValidationErrors,
+  async (req, res) => {
+    try {
+      const {email, password} = req.body;
 
+      const userData = await User.findOne({email}).select("+password");
 
+      // if user is not exist
+      if (!userData) {
+        return res.status(401).json({
+          success: false,
+          message: req.t("userNotFound"),
+        });
+      }
+
+      const isPasswordCorrect = await userData.comparePassword(password);
+
+      if (!isPasswordCorrect) {
+        return res.status(401).json({
+          success: false,
+          message: req.t("incorrectPassword"),
+        });
+      }
+
+      const token = generateToken(userData);
+
+      res.json({
+        success: true,
+        message: req.t("loginSuccessful"),
+        data: {
+          user: userData.toJSON(),
+          token: token,
+        },
+      });
+    } catch (error) {
+      handleRouteError(error, res);
+    }
+  }
+);
 
 export default router;
