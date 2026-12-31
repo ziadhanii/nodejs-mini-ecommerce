@@ -64,6 +64,10 @@ mongoose
   .then(() => console.log("Connected to Mongo DB Successfully"))
   .catch((err) => console.log(err))
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`)
-})
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`)
+  })
+}
+
+export default app;
