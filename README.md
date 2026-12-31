@@ -4,6 +4,14 @@ An Express 5 + MongoDB API with JWT user registration and login, category CRUD, 
 
 Early stage: the only resources are users (auth) and categories.
 
+## Live demo
+
+- Base URL: **https://nodejs-mini-ecommerce.vercel.app/api/v1**
+- [`GET /health`](https://nodejs-mini-ecommerce.vercel.app/api/v1/health), [`GET /categories`](https://nodejs-mini-ecommerce.vercel.app/api/v1/categories)
+
+Runs on Vercel's free Hobby plan as a serverless function (`api/index.js` re-exports the Express app, `vercel.json` routes every path to it and bundles `locales/`), with data in a free MongoDB Atlas M0 cluster. `index.js` only calls `app.listen` outside Vercel.
+
+
 ## Stack
 
 - Node.js with ES modules
