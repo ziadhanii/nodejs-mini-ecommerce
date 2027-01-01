@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mini E-Commerce API",
+    "version": "1.0.0",
+    "description": "Express + MongoDB API with categories and JWT authentication. Every endpoint below can be tried from this page; use /api/v1/auth/login to get a token for the protected routes."
+  },
+  "servers": [{ "url": "/api/v1" }],
+  "tags": [
+    { "name": "Health", "description": "Service status" },
+    { "name": "Auth", "description": "Register and sign in" },
+    { "name": "Categories", "description": "Category CRUD" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Health check",
+        "responses": { "200": { "description": "Service is up", "content": { "application/json": { "example": { "success": true, "message": "Validation failed" } } } } }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Create an account",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "example": "Demo User" },
+              "email": { "type": "string", "example": "demo@example.com" },
+              "password": { "type": "string", "example": "P@ssword123" }
+            },
+            "required": ["name", "email", "password"]
+          } } }
+        },
+        "responses": { "201": { "description": "Account created" }, "400": { "description": "Validation error" } }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Sign in and receive a JWT",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "properties": {
+              "email": { "type": "string", "example": "demo@example.com" },
+              "password": { "type": "string", "example": "P@ssword123" }
+            },
+            "required": ["email", "password"]
+          } } }
+        },
+        "responses": { "200": { "description": "Signed in", "content": { "application/json": { "example": { "token": "<jwt>" } } } }, "401": { "description": "Wrong credentials" } }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Categories"],
+        "summary": "List categories",
+        "responses": { "200": { "description": "Array of categories", "content": { "application/json": { "example": [{ "_id": "65f...", "name": "Electronics" }] } } } }
+      },
+      "post": {
+        "tags": ["Categories"],
+        "summary": "Create a category",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "properties": { "name": { "type": "string", "example": "Electronics" } },
+            "required": ["name"]
+          } } }
+        },
+        "responses": { "201": { "description": "Created" }, "401": { "description": "Missing or invalid token" } }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "tags": ["Categories"],
+        "summary": "Get one category",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "example": "65f0a1b2c3d4e5f6a7b8c9d0" }],
+        "responses": { "200": { "description": "The category" }, "404": { "description": "Not found" } }
+      },
+      "put": {
+        "tags": ["Categories"],
+        "summary": "Rename a category",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "name": { "type": "string", "example": "Home Appliances" } } } } } },
+        "responses": { "200": { "description": "Updated" }, "404": { "description": "Not found" } }
+      },
+      "delete": {
+        "tags": ["Categories"],
+        "summary": "Delete a category",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Deleted" }, "404": { "description": "Not found" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  }
+}

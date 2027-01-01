@@ -6,7 +6,9 @@ import Backend from 'i18next-fs-backend';
 import middleware from 'i18next-http-middleware';
 import cors from 'cors';
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import morgan from 'morgan';
+import swaggerUi from 'swagger-ui-express';
 
 import categoryRoute from './routes/category.route.js';
 import authRoute from "./routes/auth.route.js";
@@ -51,6 +53,11 @@ const api = process.env.API;
 app.use(`${api}/categories`, categoryRoute);
 app.use(`${api}/auth`, authRoute);
 
+
+// Swagger UI: the live link opens here so a visitor sees every endpoint immediately.
+const openapi = JSON.parse(readFileSync(new URL('./openapi.json', import.meta.url)));
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
+app.get('/', (req, res) => res.redirect('/docs'));
 
 app.get(`${api}/health`, (req, res) => {
   res.status(200).json({
